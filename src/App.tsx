@@ -6,6 +6,7 @@ import {
   useTsTween,
   type MotionVariant,
 } from "./tsAnimator";
+import { CipherTxt } from "./CipherTxt";
 
 type ProjectCategory = "React" | "Mobile" | "Web";
 type ThemeMode = "dark" | "light";
@@ -484,18 +485,18 @@ function App() {
             </form>
 
             <div className="hero-stats" aria-label="Career highlights">
-              <div className="stat-box">
+              <CipherTxt className="stat-box">
                 <strong>4+</strong>
                 <span>years in web &amp; digital</span>
-              </div>
-              <div className="stat-box">
+              </CipherTxt>
+              <CipherTxt className="stat-box">
                 <strong>2+</strong>
                 <span>years hands-on development</span>
-              </div>
-              <div className="stat-box">
+              </CipherTxt>
+              <CipherTxt className="stat-box">
                 <strong>08</strong>
                 <span>selected projects</span>
-              </div>
+              </CipherTxt>
             </div>
           </div>
 
@@ -545,12 +546,12 @@ function App() {
                 <ul className="inspector-list">
                   {featuredRepos.map((repo) => (
                     <li key={repo.number}>
-                      <div className="inspector-row-top">
+                      <CipherTxt className="inspector-row-top">
                         <strong>{repo.name}</strong>
                         <a href={repo.link} target="_blank" rel="noreferrer">
                           git ↗
                         </a>
-                      </div>
+                      </CipherTxt>
                       <span>{repo.stack.join(" · ")}</span>
                     </li>
                   ))}
@@ -558,24 +559,24 @@ function App() {
               ) : (
                 <ul className="inspector-list">
                   <li>
-                    <div className="inspector-row-top">
+                    <CipherTxt className="inspector-row-top">
                       <strong>Spam &amp; Fraud</strong>
                       <span>-20% to -30%</span>
-                    </div>
+                    </CipherTxt>
                     <span>Reusable CAPTCHA on event registration pages</span>
                   </li>
                   <li>
-                    <div className="inspector-row-top">
+                    <CipherTxt className="inspector-row-top">
                       <strong>Page Load Time</strong>
                       <span>-30% to -50%</span>
-                    </div>
+                    </CipherTxt>
                     <span>WebP conversion &amp; CSS compatibility fixes</span>
                   </li>
                   <li>
-                    <div className="inspector-row-top">
+                    <CipherTxt className="inspector-row-top">
                       <strong>Search &amp; Listings</strong>
                       <span>URL State</span>
-                    </div>
+                    </CipherTxt>
                     <span>Country university finder with pagination</span>
                   </li>
                 </ul>
@@ -609,7 +610,7 @@ function App() {
           variant="slideLeft"
         >
           <div className="section-intro">
-            <p className="eyebrow">01 — A little about me</p>
+            <p className="eyebrow">A little about me</p>
             <h2>
               Practical thinking.
               <br />
@@ -648,7 +649,7 @@ function App() {
           variant="rise"
         >
           <div className="section-intro">
-            <p className="eyebrow">02 — Experience</p>
+            <p className="eyebrow">Experience</p>
             <h2>
               Work that makes
               <br />
@@ -752,7 +753,7 @@ function App() {
         >
           <div className="projects-heading">
             <div className="section-intro">
-              <p className="eyebrow">03 — Selected projects</p>
+              <p className="eyebrow">Selected projects</p>
               <h2>
                 A few things
                 <br />
@@ -805,7 +806,7 @@ function App() {
           variant="slideRight"
         >
           <div className="section-intro">
-            <p className="eyebrow">04 — Education</p>
+            <p className="eyebrow">Education</p>
             <h2>
               A foundation for
               <br />
@@ -843,7 +844,7 @@ function App() {
           <div className="contact-card">
             <div className="contact-decoration decoration-one" />
             <div className="contact-decoration decoration-two" />
-            <p className="eyebrow">05 — Get in touch</p>
+            <p className="eyebrow">Get in touch</p>
             <h2>
               Let’s make something
               <br />
