@@ -1,8 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties, FormEvent, ReactNode } from "react";
 import "./App.css";
+import {
+  MOTION_PRESETS,
+  useTsTween,
+  type MotionVariant,
+} from "./tsAnimator";
 
 type ProjectCategory = "React" | "Mobile" | "Web";
 type ThemeMode = "dark" | "light";
+type CliTone = "info" | "success" | "error";
 
 type Project = {
   name: string;
@@ -12,6 +19,19 @@ type Project = {
   link: string;
   number: string;
   pid: string;
+};
+
+type AnimatedSectionProps = {
+  id?: string;
+  className: string;
+  variant: MotionVariant;
+  children: ReactNode;
+};
+
+type StaggeredCardProps = {
+  project: Project;
+  index: number;
+  filterKey: string;
 };
 
 const projects: Project[] = [
@@ -118,10 +138,98 @@ const skills = [
 const filters = ["All", "React", "Mobile", "Web"] as const;
 type Filter = (typeof filters)[number];
 
+const CLI_TONE_STYLES: Record<CliTone, CSSProperties> = {
+  info: { opacity: 1 },
+  success: { opacity: 1, color: "#4ade80" },
+  error: { opacity: 1, color: "#f87171" },
+};
+
 function getInitialTheme(): ThemeMode {
   if (typeof window === "undefined") return "dark";
   const saved = window.localStorage.getItem("theme");
   return saved === "light" || saved === "dark" ? saved : "dark";
+}
+
+function AnimatedSection({
+  id,
+  className,
+  variant,
+  children,
+}: AnimatedSectionProps) {
+  const { ref, style } = useTsTween<HTMLElement>({
+    preset: MOTION_PRESETS[variant],
+  });
+
+  return (
+    <section ref={ref} id={id} className={className} style={style}>
+      {children}
+    </section>
+  );
+}
+
+function StaggeredProjectCard({
+  project,
+  index,
+  filterKey,
+}: StaggeredCardProps) {
+  const delayMs = Math.min(index * 70, 420);
+  const { ref, style } = useTsTween<HTMLElement>({
+    preset: MOTION_PRESETS.pop,
+    delayMs,
+    active: Boolean(filterKey),
+    observeIntersection: false,
+  });
+
+  return (
+    <article ref={ref} className="project-card" style={style}>
+      <div className="project-card-top">
+        <span className="project-index">
+          {project.number} · PID:{project.pid}
+        </span>
+        <span className="project-category">{project.category}</span>
+        <a
+          className="project-arrow"
+          href={project.link}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open ${project.name} on GitHub`}
+        >
+          ↗
+        </a>
+      </div>
+
+      <div className="project-art" aria-hidden="true">
+        <span className="art-orbit art-orbit-one" />
+        <span className="art-orbit art-orbit-two" />
+        <span className="art-symbol">
+          {project.category === "Mobile"
+            ? "◉"
+            : project.category === "Web"
+              ? "⌘"
+              : "✳"}
+        </span>
+        <span className="art-label">{project.category.toUpperCase()}</span>
+      </div>
+
+      <div className="project-card-body">
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+        <div className="project-stack">
+          {project.stack.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+        <a
+          className="project-link"
+          href={project.link}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Explore on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  );
 }
 
 function App() {
@@ -129,6 +237,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [cliInput, setCliInput] = useState("");
+  const [cliTone, setCliTone] = useState<CliTone>("info");
   const [cliOutput, setCliOutput] = useState(
     "Type `help`, `whoami`, `stack`, `projects`, `resume`, `contact`, or `clear`.",
   );
@@ -189,20 +298,26 @@ function App() {
     setMenuOpen(false);
   };
 
-  const handleCommand = (e: React.FormEvent) => {
+  const handleCommand = (e: FormEvent) => {
     e.preventDefault();
     const cmd = cliInput.trim().toLowerCase();
     if (!cmd) return;
 
     if (cmd === "help") {
-      setCliOutput("Commands: whoami | stack | projects | resume | contact | clear");
+      setCliTone("info");
+      setCliOutput(
+        "Commands: whoami | stack | projects | resume | contact | clear",
+      );
     } else if (cmd === "whoami") {
+      setCliTone("success");
       setCliOutput(
         "akshay_patil — Frontend Developer @ Mumbai, India [STATUS: OPEN_TO_REACT]",
       );
     } else if (cmd === "stack") {
+      setCliTone("info");
       setCliOutput(skills.join(" · "));
     } else if (cmd === "projects") {
+      setCliTone("success");
       setCliOutput(
         `Loaded ${projects.length} repositories. Jumping to #projects...`,
       );
@@ -210,9 +325,11 @@ function App() {
         .getElementById("projects")
         ?.scrollIntoView({ behavior: "smooth" });
     } else if (cmd === "contact") {
+      setCliTone("success");
       setCliOutput("MAIL: akshaypatil378@yahoo.com | TEL: +91 9969288742");
     } else if (cmd === "resume") {
-     setCliOutput("Downloading Akshay_Patil_Resume.pdf...");
+      setCliTone("success");
+      setCliOutput("Downloading Akshay_Patil_Resume.pdf...");
       const link = document.createElement("a");
       link.href = "/Akshay_Patil_Resume.pdf";
       link.download = "Akshay_Patil_Resume.pdf";
@@ -220,8 +337,10 @@ function App() {
       link.click();
       link.remove();
     } else if (cmd === "clear") {
+      setCliTone("info");
       setCliOutput("Terminal buffer cleared.");
     } else {
+      setCliTone("error");
       setCliOutput(`bash: ${cmd}: command not found. Try 'help'.`);
     }
     setCliInput("");
@@ -355,7 +474,11 @@ function App() {
                   autoComplete="off"
                 />
               </div>
-              <p className="cli-output" role="status">
+              <p
+                className="cli-output"
+                style={CLI_TONE_STYLES[cliTone]}
+                role="status"
+              >
                 {cliOutput}
               </p>
             </form>
@@ -480,7 +603,11 @@ function App() {
           </a>
         </section>
 
-        <section className="about section-wrap section-block" id="about">
+        <AnimatedSection
+          className="about section-wrap section-block"
+          id="about"
+          variant="slideLeft"
+        >
           <div className="section-intro">
             <p className="eyebrow">01 — A little about me</p>
             <h2>
@@ -513,11 +640,12 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
+        </AnimatedSection>
 
-        <section
+        <AnimatedSection
           className="experience section-wrap section-block"
           id="experience"
+          variant="rise"
         >
           <div className="section-intro">
             <p className="eyebrow">02 — Experience</p>
@@ -615,9 +743,13 @@ function App() {
               </div>
             </article>
           </div>
-        </section>
+        </AnimatedSection>
 
-        <section className="projects section-wrap section-block" id="projects">
+        <AnimatedSection
+          className="projects section-wrap section-block"
+          id="projects"
+          variant="rise"
+        >
           <div className="projects-heading">
             <div className="section-intro">
               <p className="eyebrow">03 — Selected projects</p>
@@ -657,62 +789,21 @@ function App() {
           </div>
 
           <div className="project-grid" aria-live="polite">
-            {visibleProjects.map((project) => (
-              <article className="project-card" key={project.name}>
-                <div className="project-card-top">
-                  <span className="project-index">
-                    {project.number} · PID:{project.pid}
-                  </span>
-                  <span className="project-category">{project.category}</span>
-                  <a
-                    className="project-arrow"
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open ${project.name} on GitHub`}
-                  >
-                    ↗
-                  </a>
-                </div>
-
-                <div className="project-art" aria-hidden="true">
-                  <span className="art-orbit art-orbit-one" />
-                  <span className="art-orbit art-orbit-two" />
-                  <span className="art-symbol">
-                    {project.category === "Mobile"
-                      ? "◉"
-                      : project.category === "Web"
-                        ? "⌘"
-                        : "✳"}
-                  </span>
-                  <span className="art-label">
-                    {project.category.toUpperCase()}
-                  </span>
-                </div>
-
-                <div className="project-card-body">
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <div className="project-stack">
-                    {project.stack.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
-                  </div>
-                  <a
-                    className="project-link"
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Explore on GitHub <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </article>
+            {visibleProjects.map((project, index) => (
+              <StaggeredProjectCard
+                key={`${activeFilter}-${project.name}`}
+                project={project}
+                index={index}
+                filterKey={activeFilter}
+              />
             ))}
           </div>
-        </section>
+        </AnimatedSection>
 
-        <section className="education section-wrap section-block">
+        <AnimatedSection
+          className="education section-wrap section-block"
+          variant="slideRight"
+        >
           <div className="section-intro">
             <p className="eyebrow">04 — Education</p>
             <h2>
@@ -742,9 +833,13 @@ function App() {
               <p>IIT Hyderabad</p>
             </article>
           </div>
-        </section>
+        </AnimatedSection>
 
-        <section className="contact section-wrap" id="contact">
+        <AnimatedSection
+          className="contact section-wrap"
+          id="contact"
+          variant="pop"
+        >
           <div className="contact-card">
             <div className="contact-decoration decoration-one" />
             <div className="contact-decoration decoration-two" />
@@ -780,7 +875,7 @@ function App() {
               </a>
             </div>
           </footer>
-        </section>
+        </AnimatedSection>
       </main>
     </div>
   );
