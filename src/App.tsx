@@ -418,19 +418,17 @@ function App() {
           <div className="hero-copy">
             <div className="availability">
               <span className="availability-dot" />
-              <CtosText>[DAEMON ACTIVE] Open to React-focused opportunities</CtosText>
+              <CtosText>
+                [DAEMON ACTIVE] Open to React-focused opportunities
+              </CtosText>
             </div>
 
             <p className="eyebrow">
-              <CtosText>
-                // NODE: MUMBAI.IN · LATENCY: 0ms
-              </CtosText>
+              <CtosText>// NODE: MUMBAI.IN · LATENCY: 0ms</CtosText>
             </p>
 
             <h1>
-              <CtosText>
-                I make the web
-              </CtosText>
+              <CtosText>I make the web</CtosText>
               <br />
               <CtosText className="headline-accent">feel effortless.</CtosText>
             </h1>
@@ -553,32 +551,30 @@ function App() {
                 <ul className="inspector-list">
                   {featuredRepos.map((repo) => (
                     <CipherTxt>
-                      <li key={repo.number}>
-                        <span className="inspector-row-top">
-                          <strong>{repo.name}</strong>
-                          <a href={repo.link} target="_blank" rel="noreferrer">
-                            git ↗
-                          </a>
-                        </span>
-                        <span>{repo.stack.join(" · ")}</span>
-                      </li>
-
+                      
+                    <li key={repo.number}>
+                      <div className="inspector-row-top">
+                        <strong>{repo.name}</strong>
+                        <a href={repo.link} target="_blank" rel="noreferrer">
+                          git ↗
+                        </a>
+                      </div>
+                      <span>{repo.stack.join(" · ")}</span>
+                    </li>
                     </CipherTxt>
                   ))}
                 </ul>
               ) : (
                 <ul className="inspector-list">
-                  <CipherTxt>
-
-                  <li>
-                    <span className="inspector-row-top">
-                      <strong>Spam &amp; Fraud</strong>
-                      <span>-20% to -30%</span>
-                    </span>
-                    <span>Reusable CAPTCHA on event registration pages</span>
-                  </li>
-                  </CipherTxt>
-                  <CipherTxt>
+               
+                    <li>
+                      <span className="inspector-row-top">
+                        <strong>Spam &amp; Fraud</strong>
+                        <span>-20% to -30%</span>
+                      </span>
+                      <span>Reusable CAPTCHA on event registration pages</span>
+                    </li>
+                
                     <li>
                       <span className="inspector-row-top">
                         <strong>Page Load Time</strong>
@@ -586,8 +582,7 @@ function App() {
                       </span>
                       <span>WebP conversion &amp; CSS compatibility fixes</span>
                     </li>
-                  </CipherTxt>
-                  <CipherTxt>
+                 
                     <li>
                       <span className="inspector-row-top">
                         <strong>Search &amp; Listings</strong>
@@ -595,7 +590,7 @@ function App() {
                       </span>
                       <span>Country university finder with pagination</span>
                     </li>
-                  </CipherTxt>
+                 
                 </ul>
               )}
 
