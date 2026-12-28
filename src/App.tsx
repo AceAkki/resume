@@ -551,46 +551,43 @@ function App() {
                 <ul className="inspector-list">
                   {featuredRepos.map((repo) => (
                     <CipherTxt>
-                      
-                    <li key={repo.number}>
-                      <div className="inspector-row-top">
-                        <strong>{repo.name}</strong>
-                        <a href={repo.link} target="_blank" rel="noreferrer">
-                          git ↗
-                        </a>
-                      </div>
-                      <span>{repo.stack.join(" · ")}</span>
-                    </li>
+                      <li key={repo.number}>
+                        <div className="inspector-row-top">
+                          <strong>{repo.name}</strong>
+                          <a href={repo.link} target="_blank" rel="noreferrer">
+                            git ↗
+                          </a>
+                        </div>
+                        <span>{repo.stack.join(" · ")}</span>
+                      </li>
                     </CipherTxt>
                   ))}
                 </ul>
               ) : (
                 <ul className="inspector-list">
-               
-                    <li>
-                      <span className="inspector-row-top">
-                        <strong>Spam &amp; Fraud</strong>
-                        <span>-20% to -30%</span>
-                      </span>
-                      <span>Reusable CAPTCHA on event registration pages</span>
-                    </li>
-                
-                    <li>
-                      <span className="inspector-row-top">
-                        <strong>Page Load Time</strong>
-                        <span>-30% to -50%</span>
-                      </span>
-                      <span>WebP conversion &amp; CSS compatibility fixes</span>
-                    </li>
-                 
-                    <li>
-                      <span className="inspector-row-top">
-                        <strong>Search &amp; Listings</strong>
-                        <span>URL State</span>
-                      </span>
-                      <span>Country university finder with pagination</span>
-                    </li>
-                 
+                  <li>
+                    <span className="inspector-row-top">
+                      <strong>Spam &amp; Fraud</strong>
+                      <span>-20% to -30%</span>
+                    </span>
+                    <span>Reusable CAPTCHA on event registration pages</span>
+                  </li>
+
+                  <li>
+                    <span className="inspector-row-top">
+                      <strong>Page Load Time</strong>
+                      <span>-30% to -50%</span>
+                    </span>
+                    <span>WebP conversion &amp; CSS compatibility fixes</span>
+                  </li>
+
+                  <li>
+                    <span className="inspector-row-top">
+                      <strong>Search &amp; Listings</strong>
+                      <span>URL State</span>
+                    </span>
+                    <span>Country university finder with pagination</span>
+                  </li>
                 </ul>
               )}
 
@@ -626,7 +623,7 @@ function App() {
             <h2>
               Practical thinking.
               <br />
-              <span className="text-blue">Careful execution.</span>
+              <CtosText className="text-blue">Careful execution.</CtosText>
             </h2>
           </div>
 
@@ -640,7 +637,7 @@ function App() {
 
             <div className="skill-panel">
               <div className="panel-heading">
-                <span>TOOLS &amp; TECHNOLOGIES</span>
+                <CtosText>TOOLS &amp; TECHNOLOGIES</CtosText>
                 <span className="panel-count">{skills.length} skills</span>
               </div>
               <div className="skill-list">
@@ -665,7 +662,7 @@ function App() {
             <h2>
               Work that makes
               <br />
-              <span className="text-blue">a difference.</span>
+              <CtosText className="text-blue">a difference.</CtosText>
             </h2>
             <p className="section-subcopy">
               Combining frontend development with hands-on campaign experience.
@@ -681,7 +678,9 @@ function App() {
                 <div className="timeline-heading">
                   <div>
                     <p className="timeline-date">JUN 2024 — PRESENT</p>
-                    <h3>Web Developer &amp; Email Developer</h3>
+                    <h3>
+                      <CtosText>Web Developer &amp; Email Developer</CtosText>
+                    </h3>
                     <p className="timeline-company">
                       Edwise International · Mumbai
                     </p>
@@ -720,7 +719,9 @@ function App() {
                 <div className="timeline-heading">
                   <div>
                     <p className="timeline-date">DEC 2023 — JUN 2024</p>
-                    <h3>Media Role — Design &amp; Campaigns</h3>
+                    <h3>
+                      <CtosText>Media Role — Design &amp; Campaigns</CtosText>
+                    </h3>
                     <p className="timeline-company">
                       Edwise International · Mumbai
                     </p>
@@ -742,7 +743,7 @@ function App() {
                 <div className="timeline-heading">
                   <div>
                     <p className="timeline-date">DEC 2022 — NOV 2023</p>
-                    <h3>Email Developer</h3>
+                    <h3><CtosText>Email Developer</CtosText></h3>
                     <p className="timeline-company">
                       Edwise International · Mumbai
                     </p>
@@ -769,7 +770,7 @@ function App() {
               <h2>
                 A few things
                 <br />
-                <span className="text-blue">I’ve been building.</span>
+                <CtosText className="text-blue">I’ve been building.</CtosText>
               </h2>
             </div>
             <p className="section-subcopy projects-intro-copy">
@@ -822,7 +823,7 @@ function App() {
             <h2>
               A foundation for
               <br />
-              <span className="text-blue">what comes next.</span>
+              <CtosText className="text-blue">what comes next.</CtosText>
             </h2>
           </div>
 
@@ -860,7 +861,7 @@ function App() {
             <h2>
               Let’s make something
               <br />
-              <span>worth opening.</span>
+              <CtosText>worth opening.</CtosText>
             </h2>
             <p className="contact-copy">
               Interested in working together or chatting about a frontend role?

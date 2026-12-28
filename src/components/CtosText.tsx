@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import type { MouseEvent, HTMLAttributes } from "react";
 import { useCtosText } from "../hooks/useCtosText";
 import { CtosRevealContext } from "./ctosReveal";
@@ -27,9 +27,28 @@ export default function CtosText({
     .join("");
 
   const revealed = useContext(CtosRevealContext);
+  const spanRef = useRef<HTMLSpanElement>(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const element = spanRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const { text, play } = useCtosText(value, {
     ...(duration !== undefined ? { duration } : {}),
-    autoPlay: autoPlay && revealed,
+    autoPlay: autoPlay && revealed && isInView,
     ...(revealed && trigger !== undefined ? { trigger } : {}),
   });
 
@@ -42,7 +61,7 @@ export default function CtosText({
       : undefined;
 
   return (
-    <span {...rest} onClick={handleClick}>
+    <span ref={spanRef} {...rest} onClick={handleClick}>
       {text}
     </span>
   );
