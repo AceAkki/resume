@@ -5,8 +5,9 @@ import {
   MOTION_PRESETS,
   useTsTween,
   type MotionVariant,
-} from "./tsAnimator";
-import { CipherTxt } from "./CipherTxt";
+} from "./components/tsAnimator";
+import { CipherTxt } from "./components/CipherTxt";
+import CtosText from "./components/CtosText";
 
 type ProjectCategory = "React" | "Mobile" | "Web";
 type ThemeMode = "dark" | "light";
@@ -417,15 +418,21 @@ function App() {
           <div className="hero-copy">
             <div className="availability">
               <span className="availability-dot" />
-              <span>[DAEMON ACTIVE] Open to React-focused opportunities</span>
+              <CtosText>[DAEMON ACTIVE] Open to React-focused opportunities</CtosText>
             </div>
 
-            <p className="eyebrow">// NODE: MUMBAI.IN · LATENCY: 0ms</p>
+            <p className="eyebrow">
+              <CtosText>
+                // NODE: MUMBAI.IN · LATENCY: 0ms
+              </CtosText>
+            </p>
 
             <h1>
-              I make the web
+              <CtosText>
+                I make the web
+              </CtosText>
               <br />
-              <span className="headline-accent">feel effortless.</span>
+              <CtosText className="headline-accent">feel effortless.</CtosText>
             </h1>
 
             <p className="hero-description">
@@ -545,40 +552,50 @@ function App() {
               {inspectorTab === "REPOS" ? (
                 <ul className="inspector-list">
                   {featuredRepos.map((repo) => (
-                    <li key={repo.number}>
-                      <CipherTxt className="inspector-row-top">
-                        <strong>{repo.name}</strong>
-                        <a href={repo.link} target="_blank" rel="noreferrer">
-                          git ↗
-                        </a>
-                      </CipherTxt>
-                      <span>{repo.stack.join(" · ")}</span>
-                    </li>
+                    <CipherTxt>
+                      <li key={repo.number}>
+                        <span className="inspector-row-top">
+                          <strong>{repo.name}</strong>
+                          <a href={repo.link} target="_blank" rel="noreferrer">
+                            git ↗
+                          </a>
+                        </span>
+                        <span>{repo.stack.join(" · ")}</span>
+                      </li>
+
+                    </CipherTxt>
                   ))}
                 </ul>
               ) : (
                 <ul className="inspector-list">
+                  <CipherTxt>
+
                   <li>
-                    <CipherTxt className="inspector-row-top">
+                    <span className="inspector-row-top">
                       <strong>Spam &amp; Fraud</strong>
                       <span>-20% to -30%</span>
-                    </CipherTxt>
+                    </span>
                     <span>Reusable CAPTCHA on event registration pages</span>
                   </li>
-                  <li>
-                    <CipherTxt className="inspector-row-top">
-                      <strong>Page Load Time</strong>
-                      <span>-30% to -50%</span>
-                    </CipherTxt>
-                    <span>WebP conversion &amp; CSS compatibility fixes</span>
-                  </li>
-                  <li>
-                    <CipherTxt className="inspector-row-top">
-                      <strong>Search &amp; Listings</strong>
-                      <span>URL State</span>
-                    </CipherTxt>
-                    <span>Country university finder with pagination</span>
-                  </li>
+                  </CipherTxt>
+                  <CipherTxt>
+                    <li>
+                      <span className="inspector-row-top">
+                        <strong>Page Load Time</strong>
+                        <span>-30% to -50%</span>
+                      </span>
+                      <span>WebP conversion &amp; CSS compatibility fixes</span>
+                    </li>
+                  </CipherTxt>
+                  <CipherTxt>
+                    <li>
+                      <span className="inspector-row-top">
+                        <strong>Search &amp; Listings</strong>
+                        <span>URL State</span>
+                      </span>
+                      <span>Country university finder with pagination</span>
+                    </li>
+                  </CipherTxt>
                 </ul>
               )}
 
