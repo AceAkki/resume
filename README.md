@@ -1,16 +1,73 @@
-# React + Vite
+# Akshay Patil — Resume
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based resume for sharing my experience, education, skills, and projects. The site offers an interactive alternative to a traditional résumé, with options to view and download the PDF.
 
-Currently, two official plugins are available:
+## Resume screenshots
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Desktop
 
-## React Compiler
+![Desktop view of the resume homepage](public/images/resume-desktop-home.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Desktop view of the resume experience and skills sections](public/images/resume-desktop-sections.png)
 
-## Expanding the ESLint configuration
+### Mobile
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Mobile view of the resume homepage](public/images/resume-mobile-home.png)
+
+## View and download
+
+- **Live resume:** [resumeakki.netlify.app](https://resumeakki.netlify.app/)
+- **PDF:** Select **Download PDF** on the live page.
+
+## About
+
+I’m Akshay Patil, a frontend developer focused on building responsive web experiences with React, TypeScript, and JavaScript. This site presents my résumé, experience, education, skills, and selected projects.
+
+## Features
+
+- Resume overview and professional introduction
+- Experience, education, skills, and projects
+- PDF download
+- Responsive design
+- Light and dark themes
+- Interactive command-line panel
+
+## Run locally
+
+### Requirements
+
+- Node.js
+- npm
+
+### Setup
+
+```bash
+git clone https://github.com/AceAkki/resume.git
+cd resume
+npm install
+npm run dev
+```
+
+Vite will display the local development address in the terminal.
+
+## Build
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project files
+
+- `src/App.tsx` — Main resume page and interactive elements
+- `public/` — Static assets, including the screenshots shown above
+- `index.html` — App entry point
+- `package.json` — Dependencies and npm scripts
+- `vite.config.js` — Vite configuration
+- `eslint.config.js` — ESLint configuration
+- `tsconfig.json` — TypeScript configuration
